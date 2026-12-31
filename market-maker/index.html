@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Market making practice</title>
+<meta name="claude:search" content="A dice game for practising market making. The player works out the fair price of a dice total, types a buy and a sell price, and four cartoon robots decide whether to trade. Three levels, instant feedback on each mistake and a mistakes log. Burgundy card-table look. Also known as a trading interview game or quoting drill.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Market making practice</h1>
+  <nav id="levels" aria-label="Levels"></nav>
+</header>
+
+<main>
+  <section id="table" aria-label="Table">
+    <div id="bots"></div>
+    <div id="felt">
+      <div id="dice"></div>
+      <p id="contract"></p>
+    </div>
+  </section>
+
+  <section id="panel" aria-label="Your move">
+    <div id="status"></div>
+    <form id="form" autocomplete="off" novalidate>
+      <p id="ask"></p>
+      <div id="fields"></div>
+      <p id="error" role="alert"></p>
+    </form>
+    <div id="result" role="status"></div>
+    <button id="next" type="button" hidden></button>
+  </section>
+</main>
+
+<section class="band" id="review">
+  <div>
+    <h2>Your mistakes</h2>
+    <p id="habit"></p>
+    <div id="tally"></div>
+    <button id="clear" type="button" class="quiet" hidden>Clear my mistakes</button>
+  </div>
+  <div>
+    <h2>This run</h2>
+    <div id="log"></div>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <h2>How the game works</h2>
+  <div class="cols">
+    <p><b>The contract</b> pays the total of all the dice. Its fair price is the dice you can see, plus 3.5 for each hidden die.</p>
+    <p><b>Your buy price</b> is what you pay if a bot sells to you. <b>Your sell price</b> is what you get if a bot buys from you. Each bot trades one contract at most.</p>
+    <p><b>The gap</b> is your pay for taking risk. Too small and the shark beats you. Too wide and nobody trades.</p>
+  </div>
+  <div id="cast"></div>
+</section>
+
+<script src="engine.js"></script>
+<script src="feedback.js"></script>
+<script src="sprites.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
